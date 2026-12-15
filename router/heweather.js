@@ -74,8 +74,9 @@ router.get('/hf_hours', async (req, res) => {
         if (!city) {
             return res.status(404).json({ error: '未找到该城市' });
         }
+        const token = await getValidToken();
         const response = await axios.get(
-            `https://${process.env.API_HOST}/weather/v1/current/${city.lat}/${city.lon}`,
+            `https://${process.env.API_HOST}/weather/v1/hourly/${city.lat}/${city.lon}`,
             {
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -99,8 +100,9 @@ router.get('/hf_next_days', async (req, res) => {
         if (!city) {
             return res.status(404).json({ error: '未找到该城市' });
         }
+        const token = await getValidToken();
         const response = await axios.get(
-            `https://${process.env.API_HOST}/weather/v1/current/${city.lat}/${city.lon}`,
+            `https://${process.env.API_HOST}/weather/v1/daily/${city.lat}/${city.lon}`,
             {
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -124,14 +126,16 @@ router.get('/hf_last_days', async (req, res) => {
         if (!city) {
             return res.status(404).json({ error: '未找到该城市' });
         }
+        
         const date = getYesterdayFormatted()
         const token = await getValidToken();
         const response = await axios.get(
-            `https://${process.env.API_HOST}/weather/v1/current/${city.lat}/${city.lon}`,
+            `https://${process.env.API_HOST}/v7/historical/weather`,
             {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 },
+                params: { location:city.cityId, date },
                 timeout: 5000, 
             }
         );
