@@ -1,6 +1,6 @@
 const { getError, getOneError, getEWMAError } = require('./controllers/score')
 
-
+const { getLatLon } = require('./controllers/cityController')
 const {  setErrors1,setScore, computeCityErrors } = require('./services/dbUpdater/realErrorScoreDbupdate/errorDbUpdater')
 
 const {  fetchErrorsByCity, setScore1 } = require('./services/dbUpdater/realErrorScoreDbupdate/scoreDbUpdater')
@@ -24,6 +24,18 @@ const db = require('./models')
 
 
 const { TrustScore } = db
+
+
+
+
+async function name(params) {
+    await getLatLon(params)
+}
+const ll = name('北京')
+console.log(ll);
+
+
+
 
 // async function name() {
 //     // const r = await getRealData('北京','2026-04-08')
@@ -112,17 +124,17 @@ const { TrustScore } = db
 //   '2026-04-06', '2026-04-07', '2026-04-08', '2026-04-09', '2026-04-10',
 //   '2026-04-11', '2026-04-12', '2026-04-13'
 // ];
-const dataList1 = ['2026-04-29']
-// const dataList1 = ['2026-04-20']
-async function name() {
-    for (const dateStr of dataList1) {
-        setScore1(dateStr)
-        // await setReal1(dateStr)
-        // await setErrors1(dateStr)
+// const dataList1 = ['2026-04-29']
+// // const dataList1 = ['2026-04-20']
+// async function name() {
+//     for (const dateStr of dataList1) {
+//         setScore1(dateStr)
+//         // await setReal1(dateStr)
+//         // await setErrors1(dateStr)
         
-    }
-}
-name()
+//     }
+// }
+// name()
 // async function setReal (dataList,CITY_LIST) {
 //     for (const dataStr of dataList) {
 //     for (const city of CITY_LIST) {

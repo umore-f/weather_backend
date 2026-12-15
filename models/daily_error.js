@@ -50,13 +50,13 @@ module.exports = (sequelize, DataTypes) => {
   }, {
     sequelize,
     modelName: 'DailyError',
-    tableName: 'daily_errors',   // 确保这里与你实际表名一致（宽表已重命名为 daily_errors）
+    tableName: 'daily_errors',  
     timestamps: true,
     underscored: true,
     indexes: [
       {
         unique: true,
-        fields: ['city', 'source', 'target_date'],   // 宽表唯一键（不含 error_type）
+        fields: ['city', 'source', 'target_date'],   
       },
     ],
   });

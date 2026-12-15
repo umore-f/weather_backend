@@ -151,7 +151,7 @@ router.get('/days', async (req, res) => {
         
       } else if (Array.isArray(req.query.source)) {
         sources = req.query.source.map(s => s.trim()).filter(Boolean);
-      }
+      } 
     }
     if (!sources.length && req.query['source[]']) {
       const arr = req.query['source[]'];

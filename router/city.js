@@ -1,5 +1,5 @@
 const axios = require('axios'); // 用于发送HTTP请求
-const { City } = require('../models'); // 引入你的Sequelize模型
+const { City } = require('../models'); // 引入Sequelize模型
 require('dotenv').config({ path: '../../.env' })
 const {getValidToken} = require('../token')
 
@@ -10,7 +10,7 @@ async function syncCityData(cityName) {
     try {
         // 1. 从外部API获取数据
         console.log('正在从API获取数据...');
-        // 使用 axios 发送 GET 请求 [citation:4]
+        // 使用 axios 发送 GET 请求 
         // const cityInfo1 = await axios.get(`http://127.0.0.1:9000/hf_search_city?location=${cityName}`)
         const token = await getValidToken();
         const response = await axios.get(`https://${process.env.API_HOST}/geo/v2/city/lookup`, {
