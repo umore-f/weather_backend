@@ -69,7 +69,7 @@ async function syncHfNextWeatherDataDays(cityName) {
             // 3. 存入数据库
             const hfMappedArray = response.data.daily.map(item => mapHfWeatherDataDays1(item, commonOptions));
             await DailyWeather.bulkCreate(hfMappedArray, {
-                updateOnDuplicate: FIELDS_HOURS 
+                updateOnDuplicate: FIELDS_DAYS 
             });
             
         } else {

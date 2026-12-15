@@ -26,13 +26,14 @@ const db = require('./models')
 const { TrustScore } = db
 
 
-
-
 async function name(params) {
-    await getLatLon(params)
+    const a = await getLatLon('北京')
+    console.log(a);
 }
-const ll = name('北京')
-console.log(ll);
+name()
+
+
+
 
 
 

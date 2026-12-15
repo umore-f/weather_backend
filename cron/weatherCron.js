@@ -58,8 +58,8 @@ const mutexErrors = new Mutex();
 function startScheduler(options = {}) {
     const {
         cronCities = process.env.CRON_CITIES || '00 9 * * *',
-        cronErrors = process.env.CRON_ERRORS || '00 12 * * *',
-        cronHours = process.env.CRON_HOURS || '00 13 * * *',
+        cronErrors = process.env.CRON_ERRORS || '00 13 * * *',
+        cronHours = process.env.CRON_HOURS || '00 */3 * * *',
         timezone = process.env.TZ || 'Asia/Shanghai'
     } = options;
 
